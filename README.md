@@ -15,7 +15,7 @@ The recording is reproducible from [`demo/envsync-demo.tape`](demo/envsync-demo.
 ## Install
 
 ```sh
-npm install -g envsync
+npm install -g @ramimid/envsync
 ```
 
 ## Usage
