@@ -17,7 +17,7 @@
   "license": "MIT",
   "description": "Keep .env and .env.example files in sync",
   "keywords": [
-    "cli",
+    "cli", 
     "dotenv",
     "env",
     "devtools"
