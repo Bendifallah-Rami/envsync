@@ -1,18 +1,29 @@
 import { EnvEntry } from "./parser";
 
 export interface DiffResult {
-  missingInExample: string[]; // in .env but not .env.example
-  missingInEnv: string[];     // in .env.example but not .env
-  emptyValues: string[];      // present in .env but value is ""
+  missingInExample: string[];
+  missingInEnv: string[];
+  emptyValues: string[];
 }
 
-export function diffEnvFiles(env: EnvEntry[], example: EnvEntry[]): DiffResult {
+export function diffEnvFiles(
+  env: EnvEntry[],
+  example: EnvEntry[],
+  ignore: string[] = []
+): DiffResult {
   const envKeys = new Set(env.map((e) => e.key));
   const exampleKeys = new Set(example.map((e) => e.key));
+  const ignoreSet = new Set(ignore);
 
   return {
-    missingInExample: [...envKeys].filter((k) => !exampleKeys.has(k)),
-    missingInEnv: [...exampleKeys].filter((k) => !envKeys.has(k)),
-    emptyValues: env.filter((e) => e.value === "").map((e) => e.key),
+    missingInExample: [...envKeys].filter(
+      (k) => !exampleKeys.has(k) && !ignoreSet.has(k)
+    ),
+    missingInEnv: [...exampleKeys].filter(
+      (k) => !envKeys.has(k) && !ignoreSet.has(k)
+    ),
+    emptyValues: env
+      .filter((e) => e.value === "" && !ignoreSet.has(e.key))
+      .map((e) => e.key),
   };
 }

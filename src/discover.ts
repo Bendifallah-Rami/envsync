@@ -7,8 +7,8 @@ export interface EnvPair {
   examplePath: string | null;
 }
 
-export async function findEnvPairs(): Promise<EnvPair[]> {
-  const files = await fg(["**/.env", "**/.env.example"], {
+export async function findEnvPairs(exampleFileName = ".env.example"): Promise<EnvPair[]> {
+  const files = await fg([`**/.env`, `**/${exampleFileName}`], {
     ignore: ["**/node_modules/**"],
     dot: true,
   });
@@ -19,7 +19,7 @@ export async function findEnvPairs(): Promise<EnvPair[]> {
     const dir = path.dirname(file);
     const entry = byDir.get(dir) ?? { dir, envPath: null, examplePath: null };
 
-    if (file.endsWith(".env.example")) {
+    if (file.endsWith(exampleFileName)) {
       entry.examplePath = file;
     } else if (file.endsWith(".env")) {
       entry.envPath = file;
