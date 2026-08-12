@@ -2,9 +2,11 @@
 import { Command } from "commander";
 import fs from "node:fs";
 import chalk from "chalk";
+import inquirer from "inquirer";
 import { parseEnvFile } from "./parser";
 import { diffEnvFiles, DiffResult } from "./diff";
 import { findEnvPairs } from "./discover";
+import { generateExampleFromEnv } from "./sync";
 
 const program = new Command();
 
@@ -42,7 +44,7 @@ program
       if (hasIssues) anyIssues = true;
       allResults.push({ dir: pair.dir, result });
 
-      if (opts.json) continue; // skip pretty-printing, we'll dump JSON at the end
+      if (opts.json) continue;
 
       console.log(chalk.bold(`\n📁 ${pair.dir}`));
 
@@ -69,6 +71,44 @@ program
 
     if (opts.ci && anyIssues) {
       process.exit(1);
+    }
+  });
+
+program
+  .command("sync")
+  .description("Regenerate .env.example from .env")
+  .option("-y, --yes", "skip confirmation prompt")
+  .action(async (opts) => {
+    if (!fs.existsSync(".env")) {
+      console.log(chalk.red("No .env file found in this directory"));
+      process.exit(1);
+    }
+
+    const envContent = fs.readFileSync(".env", "utf-8");
+    const newExample = generateExampleFromEnv(envContent);
+
+    console.log(chalk.cyan("Preview of new .env.example:\n"));
+    console.log(newExample);
+
+    let confirmed = opts.yes;
+
+    if (!confirmed) {
+      const answer = await inquirer.prompt([
+        {
+          type: "confirm",
+          name: "confirm",
+          message: "Overwrite .env.example with this?",
+          default: false,
+        },
+      ]);
+      confirmed = answer.confirm;
+    }
+
+    if (confirmed) {
+      fs.writeFileSync(".env.example", newExample);
+      console.log(chalk.green("\n✓ .env.example updated"));
+    } else {
+      console.log(chalk.gray("\nCancelled — no changes made"));
     }
   });
 
