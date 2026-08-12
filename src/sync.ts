@@ -7,7 +7,7 @@ export function generateExampleFromEnv(content: string): string {
       const eqIndex = trimmed.indexOf("=");
       if (eqIndex === -1) return line;
       const key = trimmed.slice(0, eqIndex);
-      return `${key}=`;
+      return `${key}=${line.endsWith("\r") ? "\r" : ""}`;
     })
     .join("\n");
 }
