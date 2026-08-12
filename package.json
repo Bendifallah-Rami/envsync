@@ -1,5 +1,5 @@
 {
-  "name": "envsync",
+  "name": "@ramimid/envsync",
   "type": "module",
   "version": "1.0.0",
   "bin": {
