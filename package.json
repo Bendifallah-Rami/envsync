@@ -13,9 +13,19 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "author": "",
+  "author": "Bendifallah Rami <nr_bendifallah@esi.dz>",
   "license": "MIT",
   "description": "Keep .env and .env.example files in sync",
+  "keywords": [
+    "cli",
+    "dotenv",
+    "env",
+    "devtools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bendifallah-Rami/envsync.git"
+  },
   "dependencies": {
     "chalk": "^5.6.2",
     "commander": "^14.0.3",
