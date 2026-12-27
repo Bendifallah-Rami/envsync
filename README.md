@@ -6,12 +6,6 @@ Keep `.env` and `.env.example` files in sync.
 
 Environment files drift easily: a new required variable gets added to `.env`, but its placeholder never makes it into `.env.example`. That leaves teammates, deploys, and fresh checkouts guessing which configuration they need. `envsync` finds those mismatches and can regenerate a safe example file without copying secrets.
 
-## Demo
-
-![envsync demo](assets/envsync-demo.gif)
-
-The recording is reproducible from [`demo/envsync-demo.tape`](demo/envsync-demo.tape): run `npm run build`, then `vhs demo/envsync-demo.tape`. The tape writes `assets/envsync-demo.gif`.
-
 ## Install
 
 ```sh
